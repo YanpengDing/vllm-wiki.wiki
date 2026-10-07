@@ -272,7 +272,7 @@ exec vllm serve "$MODEL_PATH" \
 --kv-cache-dtype int8 \
 --attention_config.indexer_kv_dtype int8 \
 --speculative-config '{"num_speculative_tokens": 5, "method": "deepseek_mtp", "enforce_eager": true}' \
---additional_config '{"enable_cpu_binding":"True","enable_flashcomm1":true,"enable_fused_mc2":1}' \
+--additional_config '{"enable_cpu_binding":"True","multistream_overlap_shared_expert": true,"enable_flashcomm1":true,"enable_fused_mc2":1}' \
 --kv-transfer-config \
 '{"kv_connector": "MooncakeConnectorV2", "kv_role": "kv_producer", "kv_port": "36680"}'
 
